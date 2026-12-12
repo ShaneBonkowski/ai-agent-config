@@ -1,6 +1,6 @@
 # AI Agent Configuration Templates
 
-Reusable, opinionated instructions and custom agents for VS Code GitHub Copilot. Designed for minimal changes, proportionate testing, and selective, centralized delegation.
+Shared engineering instructions and specialist roles for Codex and GitHub Copilot in VS Code. Designed for minimal changes, proportionate testing, and selective, centralized delegation.
 
 ## Contents
 
@@ -47,7 +47,17 @@ project/
       reviewer.agent.md
 ```
 
-## Usage
+## Using Codex
+
+Open the target repository in Codex and start a new conversation. Codex reads the root `AGENTS.md`, which directs the primary agent to the installed Orchestrator and tells agents how to find language rules. With the Orchestrator installed, you can ask for a task normally or request a specialist explicitly.
+
+For example, try "Delegate a review of my current diff to the Reviewer. Report findings without editing files." Check the subagent activity to see whether Codex delegated the review.
+
+This setup uses general-purpose Codex subagents with instructions from the shared Markdown files. It does not register native Codex agents. Copilot's `tools` field does not restrict Codex permissions, so the Reviewer relies on its written read-only instructions.
+
+When updating an existing project manually, merge the agent and language instructions into its root `AGENTS.md` to preserve project rules. Copy the updated role files into `.github/agents/` and any applicable language files into `.github/instructions/`.
+
+## Using GitHub Copilot in VS Code
 
 1. Open the target repository in VS Code with the **GitHub Copilot** agent harness.
 2. Select **Orchestrator** as your working agent. It handles simple tasks itself and delegates focused work to the specialists when warranted.
@@ -57,8 +67,10 @@ project/
 
 The Orchestrator has the `agent` tool and is instructed to delegate only to the three named specialists; this is **not** an enforced allowlist in the GitHub Copilot harness. Specialists do not delegate further. The shared effort budget (three delegations per request, two meaningful attempts per failure, focused validation) is behavioral guidance, not a guaranteed runtime limit.
 
-Documentation:
+## Documentation
 
+- https://developers.openai.com/codex/guides/agents-md/
+- https://developers.openai.com/codex/subagents/
 - https://code.visualstudio.com/docs/agent-customization/custom-agents
 - https://code.visualstudio.com/docs/agents/run/subagents
 - https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference
