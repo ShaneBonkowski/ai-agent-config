@@ -12,3 +12,8 @@ applyTo: "**/*.ts,**/*.tsx"
 - Keep state and effects minimal; do not introduce global state or abstractions for isolated behavior.
 - Validate untrusted data at actual boundaries, not repeatedly inside already-typed internal code.
 - Run targeted typecheck/lint/tests as appropriate; do not generate speculative test matrices.
+
+## Documentation
+
+- Follow the project's JSDoc or TSDoc conventions for exported APIs, components, and hooks. Explain behavior that TypeScript signatures leave implicit, such as defaults, side effects, and cleanup responsibilities.
+- Use `@param` and `@returns` when they clarify usage. Avoid repeating types already declared in the signature.

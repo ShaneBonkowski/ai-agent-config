@@ -12,3 +12,10 @@ applyTo: "**/*.py"
 - Use context managers for owned resources and specific exceptions for expected failure modes.
 - Do not add broad `except Exception`, silent fallbacks, or redundant validation without a concrete reason.
 - Prefer the narrowest relevant existing test or check; add tests only for meaningful changed behavior.
+
+## Docstrings
+
+- Write a docstring for every new class, function, and method, including tests, nested functions, and callbacks. Trivial nested callbacks may omit one.
+- When modifying a definition, add a missing docstring and correct outdated or incomplete guidance.
+- Match nearby docstrings. Use a one-line summary when it suffices. For longer explanations, include `Parameters` and `Returns` sections when they clarify usage.
+- Document methods used by downstream applications even if their names start with an underscore. For overrides, explain when to call `super()` and what the base implementation handles.
