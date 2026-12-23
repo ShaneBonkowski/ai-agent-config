@@ -13,7 +13,7 @@ foreach ($agent in $Agents) {
     if ($agent -notin $validAgents) { throw "Unknown agent '$agent'. Valid agents: $($validAgents -join ', ')" }
 }
 
-$files = @('AGENTS.md')
+$files = @('AGENTS.md', '.github/copilot-instructions.md')
 if ($Language -in @('python', 'both')) {
     $files += '.github/instructions/python.instructions.md'
 }
