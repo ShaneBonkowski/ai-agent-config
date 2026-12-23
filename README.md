@@ -4,9 +4,9 @@ Shared engineering instructions and specialist roles for Codex and GitHub Copilo
 
 ## Contents
 
-- `AGENTS.md`: shared engineering philosophy, testing, and stopping rules.
-- `instructions/*.instructions.md`: language-specific conventions with `applyTo` patterns.
-- `agents/*.agent.md`: Orchestrator, Pragmatic Coder, Focused Debugger, Reviewer.
+- [AGENTS.md](AGENTS.md) covers engineering principles, style, testing, and the [shared effort budget](AGENTS.md#shared-effort-budget).
+- [Language instructions](.github/instructions/) provide Python and TypeScript conventions with `applyTo` patterns.
+- [Agent definitions](.github/agents/) cover the Orchestrator, Pragmatic Coder, Focused Debugger, and Reviewer.
 - `scripts/install.ps1`: one-time, non-overwriting installation into a repository.
 
 ## Install (Windows PowerShell)
@@ -55,7 +55,7 @@ For example, try "Delegate a review of my current diff to the Reviewer. Report f
 
 This setup uses general-purpose Codex subagents with instructions from the shared Markdown files. It does not register native Codex agents. Copilot's `tools` field does not restrict Codex permissions, so the Reviewer relies on its written read-only instructions.
 
-When updating an existing project manually, merge the agent and language instructions into its root `AGENTS.md` to preserve project rules. Copy the updated role files into `.github/agents/` and any applicable language files into `.github/instructions/`.
+When updating manually, merge [AGENTS.md](AGENTS.md) into the project root and preserve local rules. Keep the `Shared effort budget` and `Communication` headings so links from the agents still work. Copy the selected files from `.github/agents/` and `.github/instructions/` into the same paths in the project. Both folders sit two levels below the root, so `../../AGENTS.md` works here and in the installed copies.
 
 ## Using GitHub Copilot in VS Code
 
@@ -65,7 +65,7 @@ When updating an existing project manually, merge the agent and language instruc
 4. Check **Chat: Open Customizations** to confirm the installed agents and instructions are discovered.
 5. Add project-specific instructions only as needed. Avoid duplicating or contradicting `AGENTS.md`.
 
-The Orchestrator has the `agent` tool and is instructed to delegate only to the three named specialists; this is **not** an enforced allowlist in the GitHub Copilot harness. Specialists do not delegate further. The shared effort budget (three delegations per request, two meaningful attempts per failure, focused validation) is behavioral guidance, not a guaranteed runtime limit.
+The Orchestrator has the `agent` tool and is instructed to delegate only to the three named specialists; this is **not** an enforced allowlist in the GitHub Copilot harness. Specialists do not delegate further. The [shared effort budget](AGENTS.md#shared-effort-budget) guides the agents. The runtime does not enforce it.
 
 ## Documentation
 

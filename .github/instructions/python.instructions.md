@@ -5,6 +5,8 @@ applyTo: "**/*.py"
 
 # Python conventions
 
+Follow [AGENTS.md](../../AGENTS.md) and the language conventions below.
+
 - Follow the repository's Python version, formatter, linter, typing level, and package structure.
 - Prefer standard-library solutions and existing dependencies where practical.
 - Prefer simple functions and clear control flow; use classes when state or established patterns justify them.

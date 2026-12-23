@@ -5,6 +5,8 @@ applyTo: "**/*.ts,**/*.tsx"
 
 # TypeScript conventions
 
+Follow [AGENTS.md](../../AGENTS.md) and the language conventions below.
+
 - Follow the repository's TypeScript version, lint/format rules, framework, and module conventions.
 - Prefer straightforward types and inferred local types when readable; avoid unnecessary generics or type-level machinery.
 - Preserve strictness and existing public interfaces. Avoid `any` and unsafe casts unless justified by existing patterns.

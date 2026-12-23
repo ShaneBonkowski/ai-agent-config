@@ -13,31 +13,31 @@ foreach ($agent in $Agents) {
     if ($agent -notin $validAgents) { throw "Unknown agent '$agent'. Valid agents: $($validAgents -join ', ')" }
 }
 
-$files = @(@{ From = 'AGENTS.md'; To = 'AGENTS.md' })
+$files = @('AGENTS.md')
 if ($Language -in @('python', 'both')) {
-    $files += @{ From = 'instructions/python.instructions.md'; To = '.github/instructions/python.instructions.md' }
+    $files += '.github/instructions/python.instructions.md'
 }
 if ($Language -in @('typescript', 'both')) {
-    $files += @{ From = 'instructions/typescript.instructions.md'; To = '.github/instructions/typescript.instructions.md' }
+    $files += '.github/instructions/typescript.instructions.md'
 }
 foreach ($agent in $Agents) {
-    $files += @{ From = "agents/$agent.agent.md"; To = ".github/agents/$agent.agent.md" }
+    $files += ".github/agents/$agent.agent.md"
 }
 
 $installed = 0
 $skipped = @()
 foreach ($file in $files) {
-    $src = Join-Path $sourceRoot $file.From
-    $dest = Join-Path $targetRoot $file.To
+    $src = Join-Path $sourceRoot $file
+    $dest = Join-Path $targetRoot $file
     if (Test-Path -LiteralPath $dest) {
-        $skipped += $file.To
-        Write-Host "Skipped existing $($file.To)"
+        $skipped += $file
+        Write-Host "Skipped existing $file"
         continue
     }
     $destDir = Split-Path -Parent $dest
     New-Item -ItemType Directory -Path $destDir -Force | Out-Null
     Copy-Item -LiteralPath $src -Destination $dest
-    Write-Host "Installed $($file.To)"
+    Write-Host "Installed $file"
     $installed++
 }
 Write-Host "Installation complete: $installed installed; $($skipped.Count) skipped. Existing files were not overwritten."
